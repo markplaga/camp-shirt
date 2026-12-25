@@ -1,5 +1,6 @@
 // Each 512px column contains a front-facing model in a plain white shirt.
-function createPortraitPreview(getPrint) {
+window.updatePortrait = (() => {
+  let image, repeat;
   const photo = new Image();
   const canvas = document.getElementById('portrait');
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
@@ -15,10 +16,13 @@ function createPortraitPreview(getPrint) {
   let model = -1, frame;
 
   function render() {
-    const { image, repeat } = getPrint();
-    if (model < 0 || !photo.naturalWidth || !image) return;
-    note.textContent = 'AI model · Fit stays the same for all sizes.';
+    if (model < 0 || !photo.naturalWidth) return;
     ctx.drawImage(photo, -512 * model, 0);
+    if (!image) {
+      note.textContent = 'AI model · Showing a plain shirt until the fabric is available.';
+      return;
+    }
+    note.textContent = 'AI model · Fit stays the same for all sizes.';
     // Scale the repeat against an approximately 29-inch shirt length.
     tile.width = Math.round(21 * repeat);
     tile.height = Math.max(1, Math.round(tile.width * image.height / image.width));
@@ -72,5 +76,9 @@ function createPortraitPreview(getPrint) {
     }
     refresh();
   });
-  return refresh;
-}
+  return (fabric, inches) => {
+    image = fabric;
+    repeat = inches;
+    refresh();
+  };
+})();

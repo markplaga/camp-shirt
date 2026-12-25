@@ -20,7 +20,7 @@ mats.back.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('
 mats.ring.transparent = true; mats.face.shadowSide = mats.both.shadowSide = THREE.DoubleSide;
 const edgeM = new THREE.LineBasicMaterial({ color: 0x1a0a12, transparent: true, opacity: .5 }), cutM = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, color: 0x1a0a12, transparent: true }), seamM = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, color: 0xffffff, transparent: true }), btnM = new THREE.MeshStandardMaterial({ roughness: .5 });
 
-const preview = createPortraitPreview(() => ({ image: fabric?.image, repeat: st.rep }));
+const preview = () => window.updatePortrait?.(fabric.image, st.rep);
 function paint() {
   const k = st.motif, pic = Print.MOTIFS[k]; if (pic.image && !own && !pic.image.naturalWidth) Print.load(k, true).then(() => { if (!own && st.motif === k && pic.image.naturalWidth) paint(); });
   const img = own || Print.tile(st.motif, st.way), t = new THREE.CanvasTexture(img); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.encoding = THREE.sRGBEncoding; t.anisotropy = 8;
