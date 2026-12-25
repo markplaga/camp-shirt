@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Camp shirt pattern</title>
+<meta name="claude:search" content="An interactive 3D model of a men's cotton Hawaiian camp shirt that pulls apart into its panels and lies flat as a sewing pattern. Pick a size or type measurements, tap new Hawaiian prints and colors or load your own JPEG images as prints, turn the shirt around, then save full-size PDF, SVG, DXF or GLB files. Includes a cutting layout, fabric yardage and sewing steps. Also: aloha shirt sewing pattern, garment CAD, pattern drafting tool.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Shrikhand&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf9,#1d0d17);--ink:light-dark(#2b1020,#ffeede);--stage:light-dark(#ff8a66,#5a1c3a);--sun:light-dark(#ffb58a,#7a2a4a);--sinK:light-dark(#2b1020,#ffeede);--acc:light-dark(#b3123f,#ff9db0);--line:light-dark(#2b102033,#ffeede33);--soft:light-dark(#ffe6d8,#34152a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font:400 clamp(30px,4.6vw,46px)/1.05 Shrikhand,Rubik,serif;margin:0;text-wrap:balance}h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:18px}
+h3{font-size:16px;margin:0 0 2px}p{margin:0;max-width:66ch}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.band>*{max-width:1240px;margin-inline:auto}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;border:1.5px solid currentColor;background:none;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:500}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.stage{background:var(--stage);color:var(--sinK);position:relative;overflow:hidden}
+.stage header{position:relative;z-index:2;padding:22px max(5vw,16px) 0;max-width:calc(1240px + 10vw);margin:auto;pointer-events:none}
+.view{position:relative;height:min(62vh,680px);min-height:400px}
+.view::before{content:"";position:absolute;left:50%;top:50%;width:min(92%,620px);aspect-ratio:1;border-radius:50%;background:var(--sun);transform:translate(-50%,-50%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#tags span{position:absolute;left:0;top:0;background:var(--bg);color:var(--ink);font-size:13px;font-weight:500;line-height:1.25;padding:3px 7px;border-radius:5px;white-space:nowrap;pointer-events:none}
+#busy{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:6px 14px;border-radius:8px;font-size:14px}
+.dock{position:relative;z-index:2;padding:6px max(5vw,16px) 22px;max-width:760px;margin:auto}
+.dock .row{display:grid;grid-template-columns:repeat(3,1fr)}
+#motifs,#ways{display:flex;align-items:flex-start;gap:6px;overflow-x:auto;padding:6px 3px;scrollbar-width:none}
+#motifs button,#motifs label{flex:none;width:74px;padding:0;border:0;min-height:0;font-size:13px;line-height:1.2;text-align:center;background:none;color:inherit;cursor:pointer;position:relative}
+#motifs canvas,#motifs .cam{display:grid;place-items:center;width:60px;height:60px;margin:2px auto 5px;border-radius:12px;border:2px solid transparent;outline:2px solid transparent}
+#motifs .cam{border:2px dashed currentColor}#motifs [aria-pressed=true] canvas,#motifs .on .cam{border-color:var(--stage);outline-color:currentColor}
+#mine,#stock{display:contents}#motifs button span{display:block;overflow-wrap:anywhere}.said{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.3}.said span{flex:1}#drop{flex:none;font-size:14px}
+#motifs label input{position:absolute;inset:0;opacity:0;width:100%;height:100%}#motifs label:focus-within{outline:3px solid var(--acc);border-radius:8px}
+.tint{display:flex;align-items:center;gap:10px}#ways{flex:1}#ways button{flex:none;width:44px;height:44px;border-radius:50%;padding:0;border:2px solid var(--stage);outline:2px solid transparent}#ways button[aria-pressed=true]{outline-color:currentColor}
+#ways button:disabled{opacity:.3}#mix{flex:none}.scale{display:flex;align-items:center;gap:12px;font-size:14px}.scale input{flex:1;margin:0!important}
+@media(max-width:600px){.view{height:44vh;min-height:320px}.stage header{padding-top:14px}.stage h1{font-size:26px}}
+input[type=range]{width:100%;height:44px;accent-color:var(--ink);margin:0;display:block}
+</style>
+<section class="stage">
+  <header><h1>Camp shirt pattern</h1></header>
+  <div class="view"><canvas id="gl" role="img" aria-label="3D camp shirt. Drag to turn it."></canvas><div id="tags" aria-hidden="true"></div><div id="busy">Loading the 3D shirt…</div></div>
+  <div class="dock">
+    <input type="range" id="apart" min="0" max="200" value="0" aria-label="Take the shirt apart">
+    <div class="row" id="modes"><button data-s="0" aria-pressed="true">Sewn</button><button data-s="100" aria-pressed="false">Apart</button><button data-s="200" aria-pressed="false">Flat</button></div>
+    <div id="motifs" role="group" aria-label="Print"><label id="ownl"><span class="cam"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M14 5v18M5 14h18"/></svg></span>Add image<input id="own" type="file" multiple accept="image/jpeg,image/png,image/webp"></label><div id="mine"></div><div id="stock"></div></div>
+    <div class="said"><span id="note" role="status"></span><button id="drop" hidden>Remove this print</button></div>
+    <div class="tint"><div id="ways" role="group" aria-label="Colors"></div><button id="mix">Surprise me</button></div>
+    <label class="scale" for="rep"><span id="repl">Print repeat</span><input id="rep" type="range" min="5" max="40" step="1" value="21"></label>
+  </div>
+</section>
+
+<style>
+.fit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:36px 56px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin-top:18px}
+label{display:block;font-size:14px}label input,label select{display:block;width:100%;min-height:44px;font-size:16px;margin-top:3px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+dl{display:grid;grid-template-columns:1fr auto;gap:0;margin:0}dt,dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line)}dd{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+#err{color:var(--acc);font-weight:500;margin-top:12px}.hint{font-size:14px;margin-top:10px}
+</style>
+<section class="band"><div class="fit">
+  <div><h2>Size</h2>
+    <div class="row" id="sizes" role="group" aria-label="Size"></div>
+    <div class="nums">
+      <label>Chest, body (in)<input id="chest" type="number" step=".5" min="30" max="64" inputmode="decimal"></label>
+      <label>Neck, body (in)<input id="neck" type="number" step=".25" min="12" max="24" inputmode="decimal"></label>
+      <label>Shoulder to shoulder (in)<input id="shoulder" type="number" step=".25" min="14" max="28" inputmode="decimal"></label>
+      <label>Back length (in)<input id="length" type="number" step=".5" min="22" max="40" inputmode="decimal"></label>
+      <label>Sleeve length (in)<input id="sleeve" type="number" step=".25" min="7" max="16" inputmode="decimal"></label>
+      <label>Ease added to chest (in)<input id="ease" type="number" step=".5" min="4" max="14" inputmode="decimal"></label>
+      <label>Seam allowance<select id="sa"><option value="0.375">⅜ in</option><option value="0.5" selected>½ in</option><option value="0.625">⅝ in</option></select></label>
+    </div><p id="err" role="alert"></p></div>
+  <div><h2>Finished shirt</h2><dl id="fin"></dl><p class="hint">Quickest fit check: lay a shirt you like flat and compare these numbers with it.</p></div>
+</div></section>
+
+<style>
+.save{background:var(--soft)}.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px 32px}
+.files button{margin-top:10px;background:var(--ink);color:var(--bg);border-color:var(--ink);width:100%}.files p{font-size:15px}
+#msg{min-height:1.6em;margin-top:16px;font-weight:500}
+</style>
+<section class="band save"><div><h2>Save the pattern, full size</h2>
+  <div class="files">
+    <div><h3>Home printer</h3><p>Tiled pages to tape together, with a 2 in test square, page map and these instructions.</p><button data-f="letter">Letter PDF</button><button data-f="a4">A4 PDF</button></div>
+    <div><h3>Copy shop</h3><p>One 36 in wide sheet. Ask for “engineering print, 100% scale”.</p><button data-f="plot">Large sheet PDF</button></div>
+    <div><h3>Laser or CNC</h3><p>Every piece nested on your fabric width. Red cuts, blue marks, green labels.</p><button data-f="svg">SVG</button><button data-f="dxf">DXF (inches)</button></div>
+    <div><h3>3D model</h3><p>The sewn shirt with each panel as its own named part and its print attached.</p><button data-f="glb">GLB</button></div>
+  </div><p id="msg" role="status"></p></div></section>
+
+<style>
+#mark{width:100%;height:auto;display:block;background:var(--soft);border-radius:6px}
+#mark text{font:500 1px Rubik,sans-serif;fill:var(--ink)}
+.lay{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px 56px;align-items:start}
+.yd{font:400 clamp(40px,7vw,68px)/1 Shrikhand,serif;color:var(--acc);margin:18px 0 6px}
+#cut{padding:0;margin:18px 0 0;list-style:none}#cut li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}#cut span{font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+<section class="band"><div class="lay">
+  <div><h2>Cutting layout</h2><div class="row" id="widths"><button data-w="44" aria-pressed="true">44 in fabric</button><button data-w="58" aria-pressed="false">58 in fabric</button></div>
+    <div class="yd" id="yd"></div><p id="ydn"></p><ul id="cut"></ul>
+    <p class="hint">Also: ½ yd lightweight fusible interfacing, five ½ in buttons, matching thread.</p></div>
+  <svg id="mark" role="img" aria-label="Every pattern piece laid out on the fabric"></svg>
+</div></section>
+
+<style>
+#steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px 48px;padding:0;margin:0;list-style:none;counter-reset:s}
+#steps li{counter-increment:s;padding-left:44px;position:relative}#steps li::before{content:counter(s);position:absolute;left:0;top:-4px;font:400 28px/1.1 Shrikhand,serif;color:var(--acc)}
+.sew{background:var(--stage)}.sew #steps li::before{color:inherit}
+</style>
+<section class="band sew"><div><h2>Sew it</h2>
+<ol id="steps">
+<li><h3>Prepare</h3><p>Wash, dry and press the cotton first so it shrinks before you cut. Cut all pieces with the print upright. Fuse interfacing to one collar and to both front facings (the strip outside the fold line).</p></li>
+<li><h3>Pocket</h3><p>Turn the top hem 1 in to the back and stitch. Press the other edges under. Pin inside the placement mark on the left front, match the print, and edgestitch the sides and bottom.</p></li>
+<li><h3>Back to yokes</h3><p>Sandwich the top of the back between the two yokes, right sides facing the back, and sew all three layers. Press both yokes up and topstitch.</p></li>
+<li><h3>Fronts to outer yoke</h3><p>Sew each front to the front edge of the outer yoke only. Leave the inner yoke loose. Press seams toward the yoke.</p></li>
+<li><h3>Collar</h3><p>Sew the two collars right sides together along the ends and the outer edge. Trim the points, turn, press and topstitch. Leave the notched neck edge open.</p></li>
+<li><h3>Attach collar</h3><p>Baste the collar to the neckline, ends at the centre-front notches, shoulder marks and centre back matched. Finish the inner edge of each facing with a ¼ in turn.</p></li>
+<li><h3>Close the neckline</h3><p>Fold the facings back on the fold line, right sides together, over the collar. Lay the inner yoke over the collar too. Stitch the whole neckline from front edge to front edge. Clip the curve and turn right side out.</p></li>
+<li><h3>Finish the yoke</h3><p>Press under the front edges of the inner yoke, cover the front seams and the tops of the facings, and edgestitch.</p></li>
+<li><h3>Sleeves</h3><p>Sew each cap to its open armhole: one notch to the front, two to the back, centre notch to the yoke mark. The cap is about ¼ in longer than the armhole; ease it in.</p></li>
+<li><h3>Sides</h3><p>Sew sleeve underarm and side seam in one pass, hem to hem. Serge, zigzag or fell the allowance.</p></li>
+<li><h3>Hems</h3><p>Stitch the facing to the front along the hem line, right sides together, and turn. Turn the body hem ¼ in then ¾ in and stitch. Turn each sleeve hem ¼ in then 1 in and stitch.</p></li>
+<li><h3>Buttons</h3><p>Work five buttonholes on the wearer’s left front and sew buttons at the matching marks on the right.</p></li>
+</ol>
+<p class="hint" style="margin-top:26px"><b>Cut a test shirt from an old sheet first.</b> The seams are checked to match by calculation, but this draft has not been sewn or fitted on a person.</p></div></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/exporters/GLTFExporter.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/delaunator@5.0.1/delaunator.min.js"></script>
+<script src="draft.js"></script><script src="sim.js"></script><script src="print.js"></script><script src="export.js"></script><script src="baked.js"></script><script src="app.js"></script>
+</body></html>
