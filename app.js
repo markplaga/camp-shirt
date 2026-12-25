@@ -20,10 +20,11 @@ mats.back.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('
 mats.ring.transparent = true; mats.face.shadowSide = mats.both.shadowSide = THREE.DoubleSide;
 const edgeM = new THREE.LineBasicMaterial({ color: 0x1a0a12, transparent: true, opacity: .5 }), cutM = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, color: 0x1a0a12, transparent: true }), seamM = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, color: 0xffffff, transparent: true }), btnM = new THREE.MeshStandardMaterial({ roughness: .5 });
 
+const preview = createPortraitPreview(() => ({ image: fabric?.image, repeat: st.rep }));
 function paint() {
   const k = st.motif, pic = Print.MOTIFS[k]; if (pic.image && !own && !pic.image.naturalWidth) Print.load(k, true).then(() => { if (!own && st.motif === k && pic.image.naturalWidth) paint(); });
   const img = own || Print.tile(st.motif, st.way), t = new THREE.CanvasTexture(img); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.encoding = THREE.sRGBEncoding; t.anisotropy = 8;
-  t.repeat.set(1 / st.rep, 1 / (st.rep * img.height / img.width)); fabric && fabric.dispose(); fabric = t;
+  t.repeat.set(1 / st.rep, 1 / (st.rep * img.height / img.width)); fabric && fabric.dispose(); fabric = t; preview();
   for (const m of Object.values(mats)) { m.map = t; m.needsUpdate = true; } btnM.color.set((!own && Print.MOTIFS[st.motif].btn) || Print.WAYS[st.way].btn); draw = true;
 }
 const paintSoon = () => { const r = fabric.image; for (const m of [fabric]) m.repeat.set(1 / st.rep, 1 / (st.rep * r.height / r.width)); draw = true; };
@@ -144,7 +145,7 @@ $('motifs').onclick = e => { const b = e.target.closest('button'); if (b) wear({
 $('mix').onclick = () => { const pick = (o, not) => { const k = Object.keys(o).filter(x => x !== not && x !== 'solid'); return k[Math.random() * k.length | 0]; }; wear({ motif: pick(Print.MOTIFS, st.motif), way: pick(Print.WAYS, st.way) }); $('motifs').querySelector('[aria-pressed=true]').scrollIntoView({ block: 'nearest', inline: 'center', behavior: still ? 'auto' : 'smooth' }); };
 let tm; for (const k of [...KEYS, 'ease']) $(k).oninput = e => { st[k] = parseFloat(e.target.value); st.size = Object.keys(D.SIZES).find(z => st.ease === 8 && KEYS.every(q => D.SIZES[z][q] === st[q])) || 'Custom'; clearTimeout(tm); tm = setTimeout(redraft, 450); };
 $('sa').onchange = e => { st.sa = +e.target.value; redraft(); };
-$('rep').oninput = e => { const v = +e.target.value; if (v >= 2) { st.rep = v; paintSoon(); swatches(); keep(); } };
+$('rep').oninput = e => { const v = +e.target.value; if (v >= 2) { st.rep = v; paintSoon(); preview(); swatches(); keep(); } };
 $('apart').oninput = e => { goal = null; st.s = e.target.value / 100; modes(); pose(); frame(); }; $('apart').onchange = keep; $('modes').onclick = e => { if (e.target.dataset.s) goal = e.target.dataset.s / 100; };
 $('widths').onclick = e => { if (!e.target.dataset.w) return; const o = st.width; st.width = +e.target.dataset.w; if (!D.nest(D.allPieces(d), st.width - 1)) { st.width = o; $('ydn').textContent = 'The back is wider than 44 in fabric at this size. Use 58 in.'; return; } marker(); keep(); };
 

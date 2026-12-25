@@ -25,6 +25,11 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 .stage header{position:relative;z-index:2;padding:22px max(5vw,16px) 0;max-width:calc(1240px + 10vw);margin:auto;pointer-events:none}
 .view{position:relative;height:min(62vh,680px);min-height:400px}
 .view::before{content:"";position:absolute;left:50%;top:50%;width:min(92%,620px);aspect-ratio:1;border-radius:50%;background:var(--sun);transform:translate(-50%,-50%)}
+#portrait{position:absolute;top:0;left:50%;transform:translateX(-50%);height:100%;max-width:100%;object-fit:contain;border-radius:14px}
+.stage.model .view::before,.stage.model #gl,.stage.model #tags,.stage.model #busy,.stage.model #apart,.stage.model #modes{display:none}
+#models{display:flex;justify-content:center;gap:6px;margin:6px auto}
+#models button{padding:6px clamp(6px,2vw,16px);font-size:15px}
+#photoNote{text-align:center;font-size:14px;margin:10px auto}
 #gl{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
 #tags span{position:absolute;left:0;top:0;background:var(--bg);color:var(--ink);font-size:13px;font-weight:500;line-height:1.25;padding:3px 7px;border-radius:5px;white-space:nowrap;pointer-events:none}
 #busy{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:6px 14px;border-radius:8px;font-size:14px}
@@ -43,8 +48,15 @@ input[type=range]{width:100%;height:44px;accent-color:var(--ink);margin:0;displa
 </style>
 <section class="stage">
   <header><h1>Camp shirt pattern</h1></header>
-  <div class="view"><canvas id="gl" role="img" aria-label="3D camp shirt. Drag to turn it."></canvas><div id="tags" aria-hidden="true"></div><div id="busy">Loading the 3D shirt…</div></div>
+  <div class="view"><canvas id="gl" role="img" aria-label="3D camp shirt. Drag to turn it."></canvas><canvas id="portrait" width="512" height="940" role="img" hidden></canvas><div id="tags" aria-hidden="true"></div><div id="busy">Loading the 3D shirt…</div></div>
   <div class="dock">
+    <div id="models" role="group" aria-label="Shirt view or male model age">
+      <button aria-pressed="true">3D shirt</button>
+      <button aria-pressed="false">Age 25</button>
+      <button aria-pressed="false">Age 35</button>
+      <button aria-pressed="false">Age 45</button>
+    </div>
+    <p id="photoNote" role="status" hidden></p>
     <input type="range" id="apart" min="0" max="200" value="0" aria-label="Take the shirt apart">
     <div class="row" id="modes"><button data-s="0" aria-pressed="true">Sewn</button><button data-s="100" aria-pressed="false">Apart</button><button data-s="200" aria-pressed="false">Flat</button></div>
     <div id="motifs" role="group" aria-label="Print"><label id="ownl"><span class="cam"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M14 5v18M5 14h18"/></svg></span>Add image<input id="own" type="file" multiple accept="image/jpeg,image/png,image/webp"></label><div id="mine"></div><div id="stock"></div></div>
@@ -129,5 +141,5 @@ dl{display:grid;grid-template-columns:1fr auto;gap:0;margin:0}dt,dd{margin:0;pad
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/exporters/GLTFExporter.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/delaunator@5.0.1/delaunator.min.js"></script>
-<script src="draft.js"></script><script src="sim.js"></script><script src="print.js"></script><script src="export.js"></script><script src="baked.js"></script><script src="app.js"></script>
+<script src="draft.js"></script><script src="sim.js"></script><script src="print.js"></script><script src="export.js"></script><script src="baked.js"></script><script src="portrait.js"></script><script src="app.js"></script>
 </body></html>
